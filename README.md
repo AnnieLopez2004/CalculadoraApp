@@ -3,11 +3,12 @@
 Aplicación móvil de calculadora desarrollada en .NET MAUI (Visual Studio) para la materia de Aplicaciones Móviles.
 
 ## Funcionalidades
-- Ingreso de dos números mediante el teclado numérico del celular (`Entry` con `Keyboard="Numeric"`).
-- Operaciones: suma, resta, multiplicación, división, potencia y raíz cuadrada.
-- Acepta números decimales (con punto o coma) y negativos.
-- Validaciones: campos vacíos, valores no numéricos, división para cero y raíz de número negativo.
-- Botón Limpiar para reiniciar los campos.
+- Teclado de botones con números del 0 al 9 y punto decimal.
+- Operaciones: suma, resta, multiplicación y división.
+- Porcentaje (%), cambio de signo (±), borrar último dígito (⌫) y limpiar (C).
+- Operaciones encadenadas (ej: 5 + 3 × 2).
+- Muestra la operación realizada y el resultado.
+- Control de división para cero.
 
 ## Ejecución
 1. Abrir `CalculadoraApp.csproj` en Visual Studio.

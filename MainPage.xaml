@@ -6,61 +6,73 @@
              BackgroundColor="#FFFAFB">
 
     <ContentPage.Resources>
-        <Style x:Key="Operacion" TargetType="Button">
+        <Style x:Key="Numero" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#FDF0F4" />
+            <Setter Property="TextColor" Value="#6B3A4A" />
+            <Setter Property="FontSize" Value="26" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="BorderColor" Value="#F6D5DF" />
+            <Setter Property="BorderWidth" Value="1" />
+        </Style>
+        <Style x:Key="Operador" TargetType="Button">
             <Setter Property="BackgroundColor" Value="#F7B8C8" />
             <Setter Property="TextColor" Value="White" />
-            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontSize" Value="28" />
             <Setter Property="FontAttributes" Value="Bold" />
-            <Setter Property="CornerRadius" Value="16" />
-            <Setter Property="HeightRequest" Value="55" />
+            <Setter Property="CornerRadius" Value="18" />
+        </Style>
+        <Style x:Key="Funcion" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#F3ECF9" />
+            <Setter Property="TextColor" Value="#8A6BAE" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="BorderColor" Value="#DCC8EC" />
+            <Setter Property="BorderWidth" Value="1" />
         </Style>
     </ContentPage.Resources>
 
-    <ScrollView>
-        <VerticalStackLayout Padding="25,25" Spacing="16">
+    <Grid RowDefinitions="*,Auto" Padding="20,10,20,25" RowSpacing="18">
 
-            <Label Text="Calculadora" FontSize="30" FontAttributes="Bold"
-                   TextColor="#A8667A" HorizontalOptions="Center" />
-            <Label Text="Ingrese dos números y elija una operación" FontSize="14"
-                   TextColor="#C27A92" HorizontalOptions="Center" Margin="0,-10,0,6" />
+        <!-- Pantalla -->
+        <Border Grid.Row="0" BackgroundColor="#FDF0F4" Stroke="#F6D5DF"
+                StrokeShape="RoundRectangle 22" Padding="20" VerticalOptions="Fill">
+            <VerticalStackLayout VerticalOptions="End" Spacing="6">
+                <Label Text="Calculadora" FontSize="16" TextColor="#C27A92" HorizontalOptions="Start" />
+                <Label x:Name="lblOperacion" Text="" FontSize="20" TextColor="#8C6B76"
+                       HorizontalTextAlignment="End" LineBreakMode="HeadTruncation" />
+                <Label x:Name="lblResultado" Text="0" FontSize="52" FontAttributes="Bold"
+                       TextColor="#A8667A" HorizontalTextAlignment="End" LineBreakMode="HeadTruncation" />
+            </VerticalStackLayout>
+        </Border>
 
-            <!-- Ingreso de datos por teclado -->
-            <Border BackgroundColor="#FDF0F4" Stroke="#F6D5DF" StrokeShape="RoundRectangle 16" Padding="18,12">
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="Número 1" FontSize="15" TextColor="#6B3A4A" />
-                    <Entry x:Name="txtNumero1" Placeholder="Ej: 25" Keyboard="Numeric"
-                           TextColor="#6B3A4A" PlaceholderColor="#C9A9B4" FontSize="18" />
+        <!-- Teclado -->
+        <Grid Grid.Row="1" RowDefinitions="70,70,70,70,70" ColumnDefinitions="*,*,*,*"
+              RowSpacing="12" ColumnSpacing="12">
 
-                    <Label Text="Número 2" FontSize="15" TextColor="#6B3A4A" Margin="0,8,0,0" />
-                    <Entry x:Name="txtNumero2" Placeholder="Ej: 5" Keyboard="Numeric"
-                           TextColor="#6B3A4A" PlaceholderColor="#C9A9B4" FontSize="18" />
-                </VerticalStackLayout>
-            </Border>
+            <Button Grid.Row="0" Grid.Column="0" Text="C" Style="{StaticResource Funcion}" Clicked="Limpiar_Clicked" />
+            <Button Grid.Row="0" Grid.Column="1" Text="⌫" Style="{StaticResource Funcion}" Clicked="Borrar_Clicked" />
+            <Button Grid.Row="0" Grid.Column="2" Text="%" Style="{StaticResource Funcion}" Clicked="Porcentaje_Clicked" />
+            <Button Grid.Row="0" Grid.Column="3" Text="÷" Style="{StaticResource Operador}" Clicked="Operador_Clicked" />
 
-            <!-- Operaciones -->
-            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="12">
-                <Button Grid.Row="0" Grid.Column="0" Text="+  Sumar" Style="{StaticResource Operacion}" Clicked="Sumar_Clicked" />
-                <Button Grid.Row="0" Grid.Column="1" Text="−  Restar" Style="{StaticResource Operacion}" Clicked="Restar_Clicked" />
-                <Button Grid.Row="1" Grid.Column="0" Text="×  Multiplicar" Style="{StaticResource Operacion}" Clicked="Multiplicar_Clicked" />
-                <Button Grid.Row="1" Grid.Column="1" Text="÷  Dividir" Style="{StaticResource Operacion}" Clicked="Dividir_Clicked" />
-                <Button Grid.Row="2" Grid.Column="0" Text="xʸ  Potencia" Style="{StaticResource Operacion}"
-                        BackgroundColor="#D8A7C9" Clicked="Potencia_Clicked" />
-                <Button Grid.Row="2" Grid.Column="1" Text="√  Raíz" Style="{StaticResource Operacion}"
-                        BackgroundColor="#D8A7C9" Clicked="Raiz_Clicked" />
-            </Grid>
+            <Button Grid.Row="1" Grid.Column="0" Text="7" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="1" Grid.Column="1" Text="8" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="1" Grid.Column="2" Text="9" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="1" Grid.Column="3" Text="×" Style="{StaticResource Operador}" Clicked="Operador_Clicked" />
 
-            <!-- Resultado -->
-            <Border BackgroundColor="#F3ECF9" Stroke="#DCC8EC" StrokeShape="RoundRectangle 16" Padding="18">
-                <VerticalStackLayout Spacing="4">
-                    <Label Text="Resultado" FontSize="15" TextColor="#8A6BAE" />
-                    <Label x:Name="lblOperacion" Text="" FontSize="16" TextColor="#8C6B76" />
-                    <Label x:Name="lblResultado" Text="0" FontSize="40" FontAttributes="Bold"
-                           TextColor="#A8667A" HorizontalOptions="End" />
-                </VerticalStackLayout>
-            </Border>
+            <Button Grid.Row="2" Grid.Column="0" Text="4" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="2" Grid.Column="1" Text="5" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="2" Grid.Column="2" Text="6" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="2" Grid.Column="3" Text="−" Style="{StaticResource Operador}" Clicked="Operador_Clicked" />
 
-            <Button Text="Limpiar" BackgroundColor="#DCC8EC" TextColor="#6B3A4A" FontSize="17"
-                    CornerRadius="16" HeightRequest="50" Clicked="Limpiar_Clicked" />
-        </VerticalStackLayout>
-    </ScrollView>
+            <Button Grid.Row="3" Grid.Column="0" Text="1" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="3" Grid.Column="1" Text="2" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="3" Grid.Column="2" Text="3" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="3" Grid.Column="3" Text="+" Style="{StaticResource Operador}" Clicked="Operador_Clicked" />
+
+            <Button Grid.Row="4" Grid.Column="0" Text="±" Style="{StaticResource Funcion}" Clicked="CambiarSigno_Clicked" />
+            <Button Grid.Row="4" Grid.Column="1" Text="0" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="4" Grid.Column="2" Text="." Style="{StaticResource Numero}" Clicked="Punto_Clicked" />
+            <Button Grid.Row="4" Grid.Column="3" Text="=" Style="{StaticResource Operador}" BackgroundColor="#A8667A" Clicked="Igual_Clicked" />
+        </Grid>
+    </Grid>
 </ContentPage>

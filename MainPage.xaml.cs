@@ -4,115 +4,178 @@ namespace CalculadoraApp;
 
 public partial class MainPage : ContentPage
 {
-    double numero1;
-    double numero2;
+    double primerNumero = 0;
+    string operador = "";
+    bool nuevoNumero = true;
+    bool hayError = false;
 
     public MainPage()
     {
         InitializeComponent();
     }
 
-    private async void Sumar_Clicked(object sender, EventArgs e)
+    // Escribe un dígito en la pantalla
+    private void Numero_Clicked(object sender, EventArgs e)
     {
-        if (!await ValidarNumeros()) return;
-        MostrarResultado(F(numero1) + " + " + F(numero2), numero1 + numero2);
-    }
+        if (hayError) Limpiar();
 
-    private async void Restar_Clicked(object sender, EventArgs e)
-    {
-        if (!await ValidarNumeros()) return;
-        MostrarResultado(F(numero1) + " − " + F(numero2), numero1 - numero2);
-    }
+        string digito = ((Button)sender).Text;
 
-    private async void Multiplicar_Clicked(object sender, EventArgs e)
-    {
-        if (!await ValidarNumeros()) return;
-        MostrarResultado(F(numero1) + " × " + F(numero2), numero1 * numero2);
-    }
-
-    private async void Dividir_Clicked(object sender, EventArgs e)
-    {
-        if (!await ValidarNumeros()) return;
-
-        if (numero2 == 0)
+        if (nuevoNumero || lblResultado.Text == "0")
         {
-            await DisplayAlertAsync("Aviso", "No se puede dividir para 0", "OK");
-            return;
+            lblResultado.Text = digito;
+            nuevoNumero = false;
+        }
+        else if (lblResultado.Text.Length < 15)
+        {
+            lblResultado.Text += digito;
+        }
+    }
+
+    // Agrega el punto decimal (solo uno por número)
+    private void Punto_Clicked(object sender, EventArgs e)
+    {
+        if (hayError) Limpiar();
+
+        if (nuevoNumero)
+        {
+            lblResultado.Text = "0.";
+            nuevoNumero = false;
+        }
+        else if (!lblResultado.Text.Contains('.'))
+        {
+            lblResultado.Text += ".";
+        }
+    }
+
+    // Guarda el primer número y la operación elegida
+    private void Operador_Clicked(object sender, EventArgs e)
+    {
+        if (hayError) return;
+
+        // Si ya había una operación pendiente se resuelve primero (ej: 5 + 3 × ...)
+        if (operador != "" && !nuevoNumero)
+        {
+            Calcular();
+            if (hayError) return;
         }
 
-        MostrarResultado(F(numero1) + " ÷ " + F(numero2), numero1 / numero2);
+        primerNumero = LeerPantalla();
+        operador = ((Button)sender).Text;
+        lblOperacion.Text = Formatear(primerNumero) + " " + operador;
+        nuevoNumero = true;
     }
 
-    private async void Potencia_Clicked(object sender, EventArgs e)
+    private void Igual_Clicked(object sender, EventArgs e)
     {
-        if (!await ValidarNumeros()) return;
-        MostrarResultado(F(numero1) + " ^ " + F(numero2), Math.Pow(numero1, numero2));
+        if (hayError || operador == "") return;
+
+        double segundoNumero = LeerPantalla();
+        lblOperacion.Text = Formatear(primerNumero) + " " + operador + " " + Formatear(segundoNumero) + " =";
+        Calcular();
+        operador = "";
     }
 
-    // La raíz cuadrada solo usa el Número 1
-    private async void Raiz_Clicked(object sender, EventArgs e)
+    // Realiza la operación entre el primer número y el que está en pantalla
+    private void Calcular()
     {
-        if (!ConvertirNumero(txtNumero1.Text, out numero1))
+        double segundoNumero = LeerPantalla();
+        double resultado = 0;
+
+        switch (operador)
         {
-            await DisplayAlertAsync("Aviso", "Ingrese un número válido en Número 1", "OK");
-            return;
+            case "+": resultado = primerNumero + segundoNumero; break;
+            case "−": resultado = primerNumero - segundoNumero; break;
+            case "×": resultado = primerNumero * segundoNumero; break;
+            case "÷":
+                if (segundoNumero == 0)
+                {
+                    MostrarError("No se puede dividir para 0");
+                    return;
+                }
+                resultado = primerNumero / segundoNumero;
+                break;
         }
 
-        if (numero1 < 0)
-        {
-            await DisplayAlertAsync("Aviso", "No existe raíz cuadrada de un número negativo", "OK");
-            return;
-        }
+        lblResultado.Text = Formatear(resultado);
+        primerNumero = resultado;
+        nuevoNumero = true;
+    }
 
-        MostrarResultado("√" + F(numero1), Math.Sqrt(numero1));
+    private void Porcentaje_Clicked(object sender, EventArgs e)
+    {
+        if (hayError) return;
+
+        double valor = LeerPantalla();
+
+        // Con una suma o resta pendiente, el porcentaje se saca del primer número (ej: 200 + 10% = 220)
+        if (operador == "+" || operador == "−")
+            valor = primerNumero * valor / 100;
+        else
+            valor = valor / 100;
+
+        lblResultado.Text = Formatear(valor);
+        nuevoNumero = false;
+    }
+
+    private void CambiarSigno_Clicked(object sender, EventArgs e)
+    {
+        if (hayError || lblResultado.Text == "0") return;
+
+        if (lblResultado.Text.StartsWith("-"))
+            lblResultado.Text = lblResultado.Text.Substring(1);
+        else
+            lblResultado.Text = "-" + lblResultado.Text;
+    }
+
+    // Borra el último dígito
+    private void Borrar_Clicked(object sender, EventArgs e)
+    {
+        if (hayError) { Limpiar(); return; }
+        if (nuevoNumero) return;
+
+        string texto = lblResultado.Text;
+        texto = texto.Substring(0, texto.Length - 1);
+
+        if (texto == "" || texto == "-")
+            texto = "0";
+
+        lblResultado.Text = texto;
     }
 
     private void Limpiar_Clicked(object sender, EventArgs e)
     {
-        txtNumero1.Text = "";
-        txtNumero2.Text = "";
-        lblOperacion.Text = "";
+        Limpiar();
+    }
+
+    private void Limpiar()
+    {
+        primerNumero = 0;
+        operador = "";
+        nuevoNumero = true;
+        hayError = false;
         lblResultado.Text = "0";
-        txtNumero1.Focus();
+        lblOperacion.Text = "";
+        lblResultado.FontSize = 52;
     }
 
-    // Revisa que los dos campos tengan números válidos
-    private async Task<bool> ValidarNumeros()
+    private async void MostrarError(string mensaje)
     {
-        if (string.IsNullOrWhiteSpace(txtNumero1.Text) || string.IsNullOrWhiteSpace(txtNumero2.Text))
-        {
-            await DisplayAlertAsync("Aviso", "Ingrese los dos números", "OK");
-            return false;
-        }
-
-        if (!ConvertirNumero(txtNumero1.Text, out numero1) || !ConvertirNumero(txtNumero2.Text, out numero2))
-        {
-            await DisplayAlertAsync("Aviso", "Solo se permiten números", "OK");
-            return false;
-        }
-
-        return true;
+        hayError = true;
+        operador = "";
+        lblResultado.FontSize = 30;
+        lblResultado.Text = "Error";
+        await DisplayAlertAsync("Aviso", mensaje, "OK");
     }
 
-    // Convierte el texto a número (acepta punto o coma como decimal)
-    private bool ConvertirNumero(string texto, out double numero)
+    private double LeerPantalla()
     {
-        numero = 0;
-        if (string.IsNullOrWhiteSpace(texto)) return false;
-
-        texto = texto.Trim().Replace(',', '.');
-        return double.TryParse(texto, NumberStyles.Float, CultureInfo.InvariantCulture, out numero);
+        return double.Parse(lblResultado.Text, CultureInfo.InvariantCulture);
     }
 
-    private void MostrarResultado(string operacion, double resultado)
+    // Muestra el número sin ceros de más (máximo 10 decimales)
+    private string Formatear(double numero)
     {
-        lblOperacion.Text = operacion + " =";
-        lblResultado.Text = F(resultado);
-    }
-
-    // Da formato al número sin ceros de más (máximo 6 decimales)
-    private string F(double numero)
-    {
-        return Math.Round(numero, 6).ToString("0.######", CultureInfo.InvariantCulture);
+        return Math.Round(numero, 10).ToString("0.##########", CultureInfo.InvariantCulture);
     }
 }
