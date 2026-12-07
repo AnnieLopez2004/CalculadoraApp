@@ -9,3 +9,6 @@ obj/
 
 # OS-generated files
 .DS_Store
+
+# Capturas del informe (no se suben)
+Capturas/

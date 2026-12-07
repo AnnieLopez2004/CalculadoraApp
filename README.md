@@ -12,5 +12,3 @@ Aplicación móvil de calculadora básica desarrollada en .NET MAUI (Visual Stud
 1. Abrir `CalculadoraApp.csproj` en Visual Studio.
 2. Seleccionar un emulador o dispositivo Android.
 3. Ejecutar (F5).
-
-Las capturas de la ejecución están en la carpeta `Capturas`.
