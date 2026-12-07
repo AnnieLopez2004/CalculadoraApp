@@ -1,14 +1,12 @@
-# Calculadora - .NET MAUI
+# Calculadora básica - .NET MAUI
 
-Aplicación móvil de calculadora desarrollada en .NET MAUI (Visual Studio) para la materia de Aplicaciones Móviles.
+Aplicación móvil de calculadora básica desarrollada en .NET MAUI (Visual Studio) para la materia de Aplicaciones Móviles.
 
 ## Funcionalidades
-- Teclado de botones con números del 0 al 9 y punto decimal.
-- Operaciones: suma, resta, multiplicación y división.
-- Porcentaje (%), cambio de signo (±), borrar último dígito (⌫) y limpiar (C).
-- Operaciones encadenadas (ej: 5 + 3 × 2).
-- Muestra la operación realizada y el resultado.
-- Control de división para cero.
+- Botones de números del 0 al 9 y punto decimal.
+- Suma, resta, multiplicación y división.
+- Botón Limpiar.
+- Aviso al intentar dividir para 0.
 
 ## Ejecución
 1. Abrir `CalculadoraApp.csproj` en Visual Studio.

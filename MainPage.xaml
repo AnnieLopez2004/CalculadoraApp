@@ -11,23 +11,12 @@
             <Setter Property="TextColor" Value="#6B3A4A" />
             <Setter Property="FontSize" Value="26" />
             <Setter Property="CornerRadius" Value="18" />
-            <Setter Property="BorderColor" Value="#F6D5DF" />
-            <Setter Property="BorderWidth" Value="1" />
         </Style>
-        <Style x:Key="Operador" TargetType="Button">
+        <Style x:Key="Operacion" TargetType="Button">
             <Setter Property="BackgroundColor" Value="#F7B8C8" />
             <Setter Property="TextColor" Value="White" />
             <Setter Property="FontSize" Value="28" />
-            <Setter Property="FontAttributes" Value="Bold" />
             <Setter Property="CornerRadius" Value="18" />
-        </Style>
-        <Style x:Key="Funcion" TargetType="Button">
-            <Setter Property="BackgroundColor" Value="#F3ECF9" />
-            <Setter Property="TextColor" Value="#8A6BAE" />
-            <Setter Property="FontSize" Value="22" />
-            <Setter Property="CornerRadius" Value="18" />
-            <Setter Property="BorderColor" Value="#DCC8EC" />
-            <Setter Property="BorderWidth" Value="1" />
         </Style>
     </ContentPage.Resources>
 
@@ -35,44 +24,41 @@
 
         <!-- Pantalla -->
         <Border Grid.Row="0" BackgroundColor="#FDF0F4" Stroke="#F6D5DF"
-                StrokeShape="RoundRectangle 22" Padding="20" VerticalOptions="Fill">
+                StrokeShape="RoundRectangle 22" Padding="20">
             <VerticalStackLayout VerticalOptions="End" Spacing="6">
-                <Label Text="Calculadora" FontSize="16" TextColor="#C27A92" HorizontalOptions="Start" />
                 <Label x:Name="lblOperacion" Text="" FontSize="20" TextColor="#8C6B76"
-                       HorizontalTextAlignment="End" LineBreakMode="HeadTruncation" />
+                       HorizontalTextAlignment="End" />
                 <Label x:Name="lblResultado" Text="0" FontSize="52" FontAttributes="Bold"
-                       TextColor="#A8667A" HorizontalTextAlignment="End" LineBreakMode="HeadTruncation" />
+                       TextColor="#A8667A" HorizontalTextAlignment="End" />
             </VerticalStackLayout>
         </Border>
 
-        <!-- Teclado -->
-        <Grid Grid.Row="1" RowDefinitions="70,70,70,70,70" ColumnDefinitions="*,*,*,*"
+        <!-- Botones -->
+        <Grid Grid.Row="1" RowDefinitions="75,75,75,75,65" ColumnDefinitions="*,*,*,*"
               RowSpacing="12" ColumnSpacing="12">
 
-            <Button Grid.Row="0" Grid.Column="0" Text="C" Style="{StaticResource Funcion}" Clicked="Limpiar_Clicked" />
-            <Button Grid.Row="0" Grid.Column="1" Text="⌫" Style="{StaticResource Funcion}" Clicked="Borrar_Clicked" />
-            <Button Grid.Row="0" Grid.Column="2" Text="%" Style="{StaticResource Funcion}" Clicked="Porcentaje_Clicked" />
-            <Button Grid.Row="0" Grid.Column="3" Text="÷" Style="{StaticResource Operador}" Clicked="Operador_Clicked" />
+            <Button Grid.Row="0" Grid.Column="0" Text="7" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="0" Grid.Column="1" Text="8" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="0" Grid.Column="2" Text="9" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="0" Grid.Column="3" Text="÷" Style="{StaticResource Operacion}" Clicked="Operacion_Clicked" />
 
-            <Button Grid.Row="1" Grid.Column="0" Text="7" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
-            <Button Grid.Row="1" Grid.Column="1" Text="8" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
-            <Button Grid.Row="1" Grid.Column="2" Text="9" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
-            <Button Grid.Row="1" Grid.Column="3" Text="×" Style="{StaticResource Operador}" Clicked="Operador_Clicked" />
+            <Button Grid.Row="1" Grid.Column="0" Text="4" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="1" Grid.Column="1" Text="5" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="1" Grid.Column="2" Text="6" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="1" Grid.Column="3" Text="×" Style="{StaticResource Operacion}" Clicked="Operacion_Clicked" />
 
-            <Button Grid.Row="2" Grid.Column="0" Text="4" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
-            <Button Grid.Row="2" Grid.Column="1" Text="5" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
-            <Button Grid.Row="2" Grid.Column="2" Text="6" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
-            <Button Grid.Row="2" Grid.Column="3" Text="−" Style="{StaticResource Operador}" Clicked="Operador_Clicked" />
+            <Button Grid.Row="2" Grid.Column="0" Text="1" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="2" Grid.Column="1" Text="2" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="2" Grid.Column="2" Text="3" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="2" Grid.Column="3" Text="−" Style="{StaticResource Operacion}" Clicked="Operacion_Clicked" />
 
-            <Button Grid.Row="3" Grid.Column="0" Text="1" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
-            <Button Grid.Row="3" Grid.Column="1" Text="2" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
-            <Button Grid.Row="3" Grid.Column="2" Text="3" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
-            <Button Grid.Row="3" Grid.Column="3" Text="+" Style="{StaticResource Operador}" Clicked="Operador_Clicked" />
+            <Button Grid.Row="3" Grid.Column="0" Text="0" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="3" Grid.Column="1" Text="." Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="3" Grid.Column="2" Text="=" Style="{StaticResource Operacion}" BackgroundColor="#A8667A" Clicked="Igual_Clicked" />
+            <Button Grid.Row="3" Grid.Column="3" Text="+" Style="{StaticResource Operacion}" Clicked="Operacion_Clicked" />
 
-            <Button Grid.Row="4" Grid.Column="0" Text="±" Style="{StaticResource Funcion}" Clicked="CambiarSigno_Clicked" />
-            <Button Grid.Row="4" Grid.Column="1" Text="0" Style="{StaticResource Numero}" Clicked="Numero_Clicked" />
-            <Button Grid.Row="4" Grid.Column="2" Text="." Style="{StaticResource Numero}" Clicked="Punto_Clicked" />
-            <Button Grid.Row="4" Grid.Column="3" Text="=" Style="{StaticResource Operador}" BackgroundColor="#A8667A" Clicked="Igual_Clicked" />
+            <Button Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="4" Text="Limpiar" FontSize="20"
+                    BackgroundColor="#DCC8EC" TextColor="#6B3A4A" CornerRadius="18" Clicked="Limpiar_Clicked" />
         </Grid>
     </Grid>
 </ContentPage>
